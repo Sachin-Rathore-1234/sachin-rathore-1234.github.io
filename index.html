@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sachin | AI/ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c28;
+    --border: rgba(255,255,255,0.08);
+    --accent: #7C6FE0;
+    --accent2: #4ECDC4;
+    --accent3: #FF6B6B;
+    --text: #f0eeff;
+    --muted: #888899;
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+  body { font-family: var(--display); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+
+  /* NAV */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2.5rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(10,10,15,0.92); backdrop-filter: blur(12px); z-index: 100; }
+  .logo { font-family: var(--mono); font-size: 13px; color: var(--accent2); letter-spacing: 0.1em; }
+  .nav-links { display: flex; gap: 1.75rem; }
+  .nav-links a { font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero { padding: 5.5rem 2.5rem 4rem; max-width: 960px; margin: 0 auto; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(124,111,224,0.12); border: 1px solid rgba(124,111,224,0.3); border-radius: 100px; padding: 4px 14px; font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 1.5rem; }
+  .tag::before { content: '●'; font-size: 8px; color: var(--accent2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 { font-size: clamp(2.6rem, 5.5vw, 4.8rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 1.25rem; }
+  h1 .name { color: var(--accent); }
+  h1 .dim { color: var(--muted); font-size: 60%; font-weight: 600; display: block; letter-spacing: 0.02em; margin-bottom: 0.3rem; }
+  .subtitle { font-size: 1rem; color: var(--muted); max-width: 580px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.65rem 1.4rem; border-radius: 8px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; border: none; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 20px rgba(124,111,224,0.35); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.28); }
+  .hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .meta-item { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .meta-item span { color: var(--accent2); }
+
+  /* STATS */
+  .stats-wrap { max-width: 960px; margin: 0 auto 5rem; padding: 0 2.5rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .stat { background: var(--surface); padding: 1.4rem 1rem; text-align: center; }
+  .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--text); display: block; }
+  .stat-num.accent { color: var(--accent); }
+  .stat-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.07em; }
+
+  /* SECTION */
+  section { max-width: 960px; margin: 0 auto; padding: 0 2.5rem 5rem; }
+  .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+  .section-label { font-family: var(--mono); font-size: 10px; color: var(--accent2); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* EXPERIENCE */
+  .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; border-left: 3px solid var(--accent); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .exp-title { font-size: 1rem; font-weight: 700; }
+  .exp-org { font-size: 0.875rem; color: var(--accent2); font-weight: 600; margin-bottom: 0.2rem; }
+  .exp-date { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; background: var(--surface2); padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+  .exp-stack { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 0.75rem; }
+  .exp-points { list-style: none; }
+  .exp-points li { font-size: 0.85rem; color: var(--muted); padding: 4px 0 4px 1rem; position: relative; line-height: 1.65; }
+  .exp-points li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 6px; }
+
+  /* PROJECTS */
+  .projects { display: grid; gap: 1rem; }
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 1rem; transition: border-color 0.2s, transform 0.2s, background 0.2s; text-decoration: none; color: inherit; cursor: pointer; }
+  .project-card:hover { border-color: rgba(124,111,224,0.45); transform: translateX(5px); background: var(--surface2); }
+  .project-badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px; margin-bottom: 0.6rem; }
+  .badge-hf { background: rgba(255,160,50,0.12); color: #ffaa50; border: 1px solid rgba(255,160,50,0.25); }
+  .badge-cv { background: rgba(78,205,196,0.1); color: var(--accent2); border: 1px solid rgba(78,205,196,0.2); }
+  .badge-agent { background: rgba(124,111,224,0.12); color: #a89ef5; border: 1px solid rgba(124,111,224,0.25); }
+  .badge-rag { background: rgba(255,107,107,0.1); color: #ff8e8e; border: 1px solid rgba(255,107,107,0.2); }
+  .project-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.8rem; }
+  .tags-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pill { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 100px; letter-spacing: 0.04em; }
+  .pill-purple { background: rgba(124,111,224,0.12); color: #a89ef5; border: 1px solid rgba(124,111,224,0.2); }
+  .pill-teal { background: rgba(78,205,196,0.1); color: #4ECDC4; border: 1px solid rgba(78,205,196,0.2); }
+  .pill-red { background: rgba(255,107,107,0.1); color: #ff8e8e; border: 1px solid rgba(255,107,107,0.2); }
+  .pill-orange { background: rgba(255,160,50,0.1); color: #ffaa50; border: 1px solid rgba(255,160,50,0.2); }
+  .arrow { font-size: 1.1rem; color: var(--muted); transition: color 0.2s; }
+  .project-card:hover .arrow { color: var(--accent); }
+
+  /* HF MODEL CARD */
+  .hf-card { background: linear-gradient(135deg, rgba(255,160,50,0.06) 0%, rgba(124,111,224,0.06) 100%); border: 1px solid rgba(255,160,50,0.2); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .hf-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+  .hf-icon { width: 32px; height: 32px; background: rgba(255,160,50,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .hf-title { font-size: 0.95rem; font-weight: 700; }
+  .hf-sub { font-family: var(--mono); font-size: 10px; color: #ffaa50; letter-spacing: 0.06em; }
+  .hf-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.75rem; }
+  .skill-block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+  .skill-name { font-size: 0.84rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .skill-level { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.05em; }
+  .skill-bar { height: 3px; background: var(--border); border-radius: 100px; margin-top: 0.55rem; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 100px; background: var(--accent); }
+  .skill-fill.teal { background: var(--accent2); }
+  .skill-fill.orange { background: #ffaa50; }
+
+  /* ACHIEVEMENTS */
+  .achieve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .achieve-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; display: flex; align-items: flex-start; gap: 10px; }
+  .achieve-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .achieve-text { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+  .achieve-text strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; font-size: 0.88rem; }
+
+  /* ABOUT / LOR */
+  .lor-card { background: var(--surface); border: 1px solid rgba(78,205,196,0.2); border-radius: 12px; padding: 1.5rem; border-left: 3px solid var(--accent2); }
+  .lor-quote { font-size: 0.9rem; color: var(--muted); line-height: 1.8; font-style: italic; margin-bottom: 1rem; }
+  .lor-quote::before { content: '"'; color: var(--accent2); font-size: 1.5rem; line-height: 0; vertical-align: -0.4rem; margin-right: 4px; }
+  .lor-attr { font-family: var(--mono); font-size: 11px; color: var(--accent2); letter-spacing: 0.06em; }
+
+  /* CONTACT */
+  .contact-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .contact-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.65rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-family: var(--mono); font-size: 11px; color: var(--text); text-decoration: none; transition: border-color 0.2s, transform 0.15s; letter-spacing: 0.04em; }
+  .contact-btn:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
+
+  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  @media (max-width: 650px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .hero { padding: 3rem 1.25rem 3rem; }
+    section { padding: 0 1.25rem 3rem; }
+    .stats-wrap { padding: 0 1.25rem; margin-bottom: 3rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .achieve-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">$ sachin.ai</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Awards</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">IIT (BHU) Varanasi — Open to Research Internships & Roles</div>
+  <h1>
+    <span class="dim">Hi, I'm</span>
+    <span class="name">Sachin</span><br>
+    AI/ML Engineer &<br>LLM Researcher
+  </h1>
+  <p class="subtitle">
+    Third-year B.Tech student at IIT (BHU) Varanasi with hands-on experience in LLM fine-tuning, multimodal RAG systems, agentic AI pipelines, knowledge distillation, and real-time computer vision. I build AI that works in the real world.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#projects">View My Projects →</a>
+    <a class="btn btn-outline" href="https://github.com/Sachin-Rathore-1234" target="_blank">GitHub</a>
+    <a class="btn btn-outline" href="https://huggingface.co/Radhe09" target="_blank">🤗 Hugging Face</a>
+    <a class="btn btn-outline" href="#contact">Contact Me</a>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item"><span>📍</span> IIT (BHU) Varanasi, India</div>
+    <div class="meta-item"><span>🎓</span> B.Tech Civil Engineering · GPA 8.14/10</div>
+    <div class="meta-item"><span>📧</span> sr7383337@gmail.com</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-wrap">
+  <div class="stats">
+    <div class="stat"><span class="stat-num accent">Top 1%</span><span class="stat-label">JEE Advanced AIR</span></div>
+    <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Problems Solved</span></div>
+    <div class="stat"><span class="stat-num">60%</span><span class="stat-label">GPU Memory ↓ via QLoRA</span></div>
+    <div class="stat"><span class="stat-num">35%</span><span class="stat-label">RAG Retrieval ↑</span></div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-label">Experience</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-org">Research Intern · IIT Indore</div>
+        <div class="exp-title">Driver Monitoring System — Real-Time CV</div>
+      </div>
+      <div class="exp-date">Aug 2025 – Dec 2025</div>
+    </div>
+    <div class="exp-stack">Stack: Python · PyTorch · OpenCV · MediaPipe · YOLO · CNNs · Transfer Learning</div>
+    <ul class="exp-points">
+      <li>Developed a real-time Driver Monitoring System using YOLO and MediaPipe Face Mesh to detect drowsiness, fatigue, and distraction in live video streams.</li>
+      <li>Designed eye-state classification pipelines using fine-tuned CNNs with Eye Aspect Ratio (EAR) and blink-frequency features, robust across lighting and head-pose variations.</li>
+      <li>Integrated multimodal behavioral cues (eye closure, head movement, facial landmarks) into a unified inference framework for reliable unsafe driving state detection.</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-org">Data Science Intern · SKYBRIS K</div>
+        <div class="exp-title">Time-Series Forecasting & ML Pipelines</div>
+      </div>
+      <div class="exp-date">May 2025 – Jun 2025</div>
+    </div>
+    <div class="exp-stack">Stack: Python · SQL · MySQL · Pandas · NumPy · Scikit-learn · PyTorch · Git · Time-Series</div>
+    <ul class="exp-points">
+      <li>Built end-to-end predictive modeling pipelines covering SQL-based data collection, EDA, feature engineering, and model training and evaluation.</li>
+      <li>Optimized ML and time-series forecasting models, achieving up to 15% improvement in predictive accuracy.</li>
+      <li>Developed and benchmarked PyTorch deep learning models against classical ML baselines, managed via Git for full reproducibility.</li>
+    </ul>
+  </div>
+
+  <div class="exp-card" style="border-left-color: var(--accent2);">
+    <div class="exp-header">
+      <div>
+        <div class="exp-org">Club of Sustainability and Innovation · IIT (BHU)</div>
+        <div class="exp-title">Vertical Head — ML & AI</div>
+      </div>
+      <div class="exp-date">Jul 2024 – Present</div>
+    </div>
+    <ul class="exp-points">
+      <li>Led and mentored 10+ members in building ML/DL models for sustainability-focused real-world problems.</li>
+      <li>Represented the team in national hackathons including Smart India Hackathon (SIH) and ICH, reaching the finals.</li>
+    </ul>
+  </div>
+
+  <!-- LOR highlight -->
+  <div class="lor-card" style="margin-top:1rem;">
+    <div class="lor-quote">
+      Sachin has demonstrated a high level of sincerity with strong programming skills, particularly in Python-based ML workflows, along with a clear research mindset. I strongly recommend him for the opportunity without reservation.
+    </div>
+    <div class="lor-attr">— Dr. Rahul Singh, Assistant Professor, Dept. of Civil Engineering, IIT (BHU) Varanasi · Jan 2026</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-label">Projects</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects">
+
+    <!-- HuggingFace fine-tuned models highlight -->
+    <div class="hf-card">
+      <div class="hf-header">
+        <div class="hf-icon">🤗</div>
+        <div>
+          <div class="hf-title">Published Models on Hugging Face Hub</div>
+          <div class="hf-sub">huggingface.co/Radhe09 · 3 Models · Text Classification · Text Generation</div>
+        </div>
+      </div>
+      <div class="hf-desc" style="margin-bottom:1rem;">Three models live on Hugging Face — a fine-tuned TinyLLaMA for text generation, a BERT sentiment classifier, and a DistilBERT model trained via knowledge distillation. All trained on IMDB and custom instruction datasets.</div>
+      <div style="display:flex; flex-direction:column; gap:0.5rem;">
+        <a href="https://huggingface.co/Radhe09/tinyllama-finetuned" target="_blank" style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,160,50,0.07); border:1px solid rgba(255,160,50,0.2); border-radius:8px; padding:0.65rem 1rem; text-decoration:none; transition:border-color 0.2s;">
+          <div>
+            <div style="font-family:var(--mono); font-size:11px; color:#ffaa50; margin-bottom:2px;">Text Generation · 1B params · 186 downloads</div>
+            <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Radhe09/tinyllama-finetuned</div>
+          </div>
+          <span style="color:var(--muted); font-size:1rem;">↗</span>
+        </a>
+        <a href="https://huggingface.co/Radhe09/bert-imdb-sentiment" target="_blank" style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,160,50,0.07); border:1px solid rgba(255,160,50,0.2); border-radius:8px; padding:0.65rem 1rem; text-decoration:none; transition:border-color 0.2s;">
+          <div>
+            <div style="font-family:var(--mono); font-size:11px; color:#ffaa50; margin-bottom:2px;">Text Classification · 110M params · 13 downloads</div>
+            <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Radhe09/bert-imdb-sentiment</div>
+          </div>
+          <span style="color:var(--muted); font-size:1rem;">↗</span>
+        </a>
+        <a href="https://huggingface.co/Radhe09/distilbert-imdb-distilled" target="_blank" style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,160,50,0.07); border:1px solid rgba(255,160,50,0.2); border-radius:8px; padding:0.65rem 1rem; text-decoration:none; transition:border-color 0.2s;">
+          <div>
+            <div style="font-family:var(--mono); font-size:11px; color:#ffaa50; margin-bottom:2px;">Knowledge Distillation · 67M params · 27 downloads</div>
+            <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Radhe09/distilbert-imdb-distilled</div>
+          </div>
+          <span style="color:var(--muted); font-size:1rem;">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <a class="project-card" href="https://github.com/Sachin-Rathore-1234" target="_blank">
+      <div>
+        <div class="project-badge badge-hf">🤗 LLM Fine-Tuning</div>
+        <div class="project-title">LLM Fine-Tuning Pipeline — LoRA / QLoRA / Knowledge Distillation</div>
+        <div class="project-desc">Fine-tuned LLaMA-3 and Mistral-7B using PEFT techniques (LoRA, QLoRA) via Hugging Face Transformers. Applied knowledge distillation to compress larger teacher models into efficient student models. Deployed locally using Ollama with custom system prompts and quantized GGUF exports for edge inference.</div>
+        <div class="tags-row">
+          <span class="pill pill-orange">Hugging Face</span>
+          <span class="pill pill-purple">LoRA / QLoRA</span>
+          <span class="pill pill-teal">Ollama</span>
+          <span class="pill pill-purple">Knowledge Distillation</span>
+          <span class="pill pill-red">TRL / SFT</span>
+          <span class="pill pill-teal">W&amp;B</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://github.com/Sachin-Rathore-1234" target="_blank">
+      <div>
+        <div class="project-badge badge-agent">🤖 Agentic AI</div>
+        <div class="project-title">Multi-Agent AI Automation System — CrewAI</div>
+        <div class="project-desc">Designed a multi-agent orchestration system using CrewAI with specialized agents (Researcher, Analyst, Writer) for autonomous end-to-end pipelines. Integrated web search, document retrieval, and code execution. Achieved 40% reduction in task completion time vs AutoGen baselines through optimized agent collaboration.</div>
+        <div class="tags-row">
+          <span class="pill pill-purple">CrewAI</span>
+          <span class="pill pill-purple">AutoGen</span>
+          <span class="pill pill-teal">LangChain</span>
+          <span class="pill pill-orange">Ollama</span>
+          <span class="pill pill-red">RAG</span>
+          <span class="pill pill-teal">Tool Calling</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://github.com/Sachin-Rathore-1234" target="_blank">
+      <div>
+        <div class="project-badge badge-rag">🔍 Multimodal RAG</div>
+        <div class="project-title">Advanced Multimodal RAG System</div>
+        <div class="project-desc">Built a multimodal RAG pipeline for QA across text, images, and video using hybrid dense-sparse retrieval. Used CLIP embeddings with LanceDB for high-speed vector search. Improved retrieval relevance by 35% via re-ranking and query expansion. Fine-tuned embedding models using Sentence Transformers on domain-specific corpora.</div>
+        <div class="tags-row">
+          <span class="pill pill-purple">CLIP</span>
+          <span class="pill pill-teal">LanceDB</span>
+          <span class="pill pill-teal">LangChain</span>
+          <span class="pill pill-orange">Hugging Face</span>
+          <span class="pill pill-red">Vector DBs</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://github.com/Sachin-Rathore-1234" target="_blank">
+      <div>
+        <div class="project-badge badge-cv">👁 Computer Vision</div>
+        <div class="project-title">Real-Time Driver Monitoring System</div>
+        <div class="project-desc">Production-grade driver safety system detecting drowsiness, fatigue, and distraction using YOLO + MediaPipe Face Mesh. Integrated Eye Aspect Ratio (EAR), blink frequency, and head-pose estimation into a unified multimodal inference framework robust under real-world conditions.</div>
+        <div class="tags-row">
+          <span class="pill pill-teal">YOLO</span>
+          <span class="pill pill-teal">MediaPipe</span>
+          <span class="pill pill-purple">PyTorch</span>
+          <span class="pill pill-red">OpenCV</span>
+          <span class="pill pill-purple">Transfer Learning</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-label">Technical Skills</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block"><div class="skill-name">Python</div><div class="skill-level">Expert</div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">PyTorch</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">LLM Fine-Tuning</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill teal" style="width:85%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">Hugging Face / PEFT</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill teal" style="width:85%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">Ollama / Local LLMs</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill orange" style="width:82%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">Knowledge Distillation</div><div class="skill-level">Intermediate</div><div class="skill-bar"><div class="skill-fill orange" style="width:72%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">RAG Systems</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">Agentic AI (CrewAI)</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">Computer Vision</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill teal" style="width:82%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">Scikit-learn</div><div class="skill-level">Expert</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">SQL / MySQL</div><div class="skill-level">Intermediate</div><div class="skill-bar"><div class="skill-fill teal" style="width:68%"></div></div></div>
+    <div class="skill-block"><div class="skill-name">NLP / Transformers</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:84%"></div></div></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header">
+    <span class="section-label">Achievements & Awards</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="achieve-grid">
+    <div class="achieve-card">
+      <div class="achieve-icon">🏆</div>
+      <div class="achieve-text"><strong>JEE Advanced — AIR 9,853 (Top 1%)</strong>National Engineering Entrance — 2023</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-icon">🇮🇳</div>
+      <div class="achieve-text"><strong>Finalist — Smart India Hackathon 2024</strong>National-level Govt. of India hackathon</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-icon">🥈</div>
+      <div class="achieve-text"><strong>Runner-up — ML Hackathon, IIT Jodhpur</strong>2025</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-icon">🌐</div>
+      <div class="achieve-text"><strong>Global Top 1,000 in Competitive Programming</strong>2024</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-icon">💻</div>
+      <div class="achieve-text"><strong>500+ Problems Solved</strong>Codeforces · LeetCode · GeeksforGeeks — 2025</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-icon">🥋</div>
+      <div class="achieve-text"><strong>3rd Place — Taekwondo</strong>Dehradun U.P. State Championship 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-label">Contact</span>
+    <div class="section-line"></div>
+  </div>
+  <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem; max-width:500px;">
+    I'm actively looking for research internships and collaborations in AI/ML, LLMs, and Generative AI. Let's connect!
+  </p>
+  <div class="contact-row">
+    <a class="contact-btn" href="mailto:sr7383337@gmail.com">✉ sr7383337@gmail.com</a>
+    <a class="contact-btn" href="https://github.com/Sachin-Rathore-1234" target="_blank">⌥ GitHub</a>
+    <a class="contact-btn" href="https://linkedin.com/in/sachin-44aa15287" target="_blank">in LinkedIn</a>
+    <a class="contact-btn" href="https://huggingface.co/Radhe09" target="_blank">🤗 Hugging Face</a>
+    <a class="contact-btn" href="tel:+919873636581">📞 +91-9873636581</a>
+  </div>
+</section>
+
+<footer>
+  Sachin · IIT (BHU) Varanasi · B.Tech Civil Engineering · AI/ML Researcher · 2025
+</footer>
+
+</body>
+</html>
